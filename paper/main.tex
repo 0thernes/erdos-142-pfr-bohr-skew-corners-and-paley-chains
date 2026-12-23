@@ -122,8 +122,8 @@ Sherali--Adams Round-2 duals~\cite{sherali_adams1990} for 4-term arithmetic prog
 \end{enumerate}
 
 \textbf{Honest Scope Boundary.} Nothing in this monograph resolves Erd\H{o}s Problem~\#142,
-which remains \emph{open worldwide}. Rather, this work (Archive ID \cmd{0TH-2026-099}, Results
-\cmd{R322}--\cmd{R325}) delivers a single, completely self-contained, zero-Mathlib Lean~4
+which remains \emph{open worldwide}. Rather, this work (Archive ID \cmd{0TH-2026-100}, Results
+\cmd{R327}--\cmd{R330}) delivers a single, completely self-contained, zero-Mathlib Lean~4
 foundation verifying all four pillars from pure integer and finite-combinatorial primitives,
 closing concrete formalization gaps in the additive-combinatorics infrastructure needed for
 future machine-checked density-increment and $U^3$/4-AP attacks. Every result is classified
@@ -141,10 +141,10 @@ $\mathrm{SA}_{R2}$ dual certificates (Classes~B and~C).
 \toprule
 Pillar & Primary Module(s) & Lines & Decls & Headline Theorem(s) \\
 \midrule
-1 (\cmd{R322}) & \cmd{Core}--\cmd{PFR_F2} (6 files) & 11{,}953 & 255 & \code{pfr_f2_unconditional} ($|T| \le 2K^{32}$) \\
-2 (\cmd{R323}) & \cmd{RegularBohrAndKelleyMeka} & 3{,}092 & 117 & \code{bourgain_regular_bohr_exists}, \code{kelley_meka_spectral_positivity_zmod}, \code{croot_sisask_l2p_zmod} \\
-3 (\cmd{R324}) & \cmd{KrachunPaleyChains} & 1{,}623 & 68 & \code{krachun_glued_set_square_diff_free}, \code{krachun_breaks_ruzsa_three_quarters_infinitely_often} \\
-4 (\cmd{R325}) & \cmd{SkewCornersAndSA4AP} & 3{,}304 & 118 & \code{skew_corner_f2_potential_bound}, \code{sc_Z11_eq}, \code{sa_r2_fpn_strict_improvement}, \code{sa_r2_4ap_all_N_subadditive} \\
+1 (\cmd{R327}) & \cmd{Core}--\cmd{PFR_F2} (6 files) & 11{,}953 & 255 & \code{pfr_f2_unconditional} ($|T| \le 2K^{32}$) \\
+2 (\cmd{R328}) & \cmd{RegularBohrAndKelleyMeka} & 3{,}092 & 117 & \code{bourgain_regular_bohr_exists}, \code{kelley_meka_spectral_positivity_zmod}, \code{croot_sisask_l2p_zmod} \\
+3 (\cmd{R329}) & \cmd{KrachunPaleyChains} & 1{,}623 & 68 & \code{krachun_glued_set_square_diff_free}, \code{krachun_breaks_ruzsa_three_quarters_infinitely_often} \\
+4 (\cmd{R330}) & \cmd{SkewCornersAndSA4AP} & 3{,}304 & 118 & \code{skew_corner_f2_potential_bound}, \code{sc_Z11_eq}, \code{sa_r2_fpn_strict_improvement}, \code{sa_r2_4ap_all_N_subadditive} \\
 Audit & \cmd{NonVacuityAndControls}, \cmd{Challenge}, \cmd{Solution}, \cmd{VerifyAxioms}, \cmd{PFRFrontier} & 606 & 36 & 8 controls, 14 Palomar specs/discharges, 64 axiom audits \\
 \midrule
 \textbf{Total} & \textbf{14 Lean files} & \textbf{20{,}578} & \textbf{594} & \textbf{100\% \cmd{leanchecker --fresh} GREEN; 83/83 zero-float oracle checks} \\
@@ -153,7 +153,7 @@ Audit & \cmd{NonVacuityAndControls}, \cmd{Challenge}, \cmd{Solution}, \cmd{Verif
 \end{table}
 \FloatBarrier
 
-\section{Pillar 1 (R322): Unconditional Zero-Mathlib PFR over \texorpdfstring{$\F_2^n$}{F2^n}}
+\section{Pillar 1 (R327): Unconditional Zero-Mathlib PFR over \texorpdfstring{$\F_2^n$}{F2^n}}
 
 Gowers, Green, Manners, and Tao~\cite{ggmt2025} proved Marton's Conjecture (the Polynomial
 Freiman--Ruzsa Theorem) over $\F_2^n$ by minimizing the entropic functional
@@ -224,7 +224,7 @@ self-contained exponent $32$ with zero real-analytic dependencies and clean inte
 \end{remark}
 
 \FloatBarrier
-\section{Pillar 2 (R323): Bourgain Regular Bohr Sets, Kelley--Meka Spectral Positivity, and All-Group Croot--Sisask on \texorpdfstring{$\Z/N\Z$}{Z/NZ}}
+\section{Pillar 2 (R328): Bourgain Regular Bohr Sets, Kelley--Meka Spectral Positivity, and All-Group Croot--Sisask on \texorpdfstring{$\Z/N\Z$}{Z/NZ}}
 
 Whereas Pillar~1 operates over $\F_2^n$, the integer Erd\H{o}s~\#142 density-increment
 pipeline (Bourgain~\cite{bourgain1999}, Croot--Sisask~\cite{croot_sisask2010},
@@ -319,7 +319,7 @@ $t_1, t_2 \in T$,
 \end{theorem}
 
 \FloatBarrier
-\section{Pillar 3 (R324): World-First Formalization of Krachun's Multi-Prime Paley Chains Breaking Ruzsa's \texorpdfstring{$3/4$}{3/4} Barrier}
+\section{Pillar 3 (R329): World-First Formalization of Krachun's Multi-Prime Paley Chains Breaking Ruzsa's \texorpdfstring{$3/4$}{3/4} Barrier}
 
 By the Furstenberg--S\'ark\"ozy theorem~\cite{furstenberg1977,sarkozy1978}, every
 square-difference-free subset $A \subseteq [0, N)$ has density $o(1)$. In 1984,
@@ -407,7 +407,7 @@ there exist $N \ge K$ and a square-difference-free subset $A \subseteq [0, N)$ s
 \end{theorem}
 
 \FloatBarrier
-\section{Pillar 4 (R325): Skew-Corner Extremals and 4-AP Sherali--Adams Round-2 Duals}
+\section{Pillar 4 (R330): Skew-Corner Extremals and 4-AP Sherali--Adams Round-2 Duals}
 
 \cmd{PFRFrontier/SkewCornersAndSA4AP.lean} (3{,}304~lines, 118~declarations) unites two
 distinct frontiers connected to higher-order progressions and Erd\H{o}s~\#142:

@@ -1,6 +1,6 @@
 # Statement Fidelity and Anti-Vacuity Audit (`STATEMENT_FIDELITY.md`)
 
-**Archive ID:** `0TH-2026-099`
+**Archive ID:** `0TH-2026-100`
 **Toolchain:** `leanprover/lean4:v4.36.0` (`autoImplicit = false`, `warningAsError = true`, zero Mathlib)
 **Axiom Boundary:** Every audited declaration in `VerifyAxioms.lean` depends strictly on a subset of `[propext, Classical.choice, Quot.sound]` (`17` of the `64` audited declarations are 100% choice-free `[propext, Quot.sound]`). Zero `sorryAx`, zero `Lean.ofReduceBool`, zero `Lean.trustCompiler`, zero custom axioms.
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Independent Exact-Integer Verification Oracle for 0TH-2026-099:
+"""Independent Exact-Integer Verification Oracle for 0TH-2026-100:
 Zero-Mathlib Lean 4 Formalization of PFR over F_2^n (Marton's Conjecture),
 Bourgain Regular Bohr Sets & Kelley-Meka Spectral Positivity + Croot-Sisask on Z/NZ,
 Krachun (2026) Multi-Prime Paley Chains Breaking Ruzsa's 3/4 Barrier,
