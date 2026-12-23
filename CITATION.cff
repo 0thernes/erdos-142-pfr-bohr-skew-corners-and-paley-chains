@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you cite this formalization or monograph, please use the metadata below."
+type: software
+title: "Zero-Mathlib Lean 4 Formalization of Polynomial Freiman-Ruzsa over F_2^n, Bourgain Regular Bohr Sets & Kelley-Meka Spectral Positivity, Krachun's Multi-Prime Paley Chains Beyond 3/4, Skew-Corner Extremals, and 4-AP Sherali-Adams Round-2 Duals"
+version: "1.0.0"
+date-released: "2026-12-23"
+authors:
+  - family-names: "Donahue"
+    given-names: "Alexander Stephen"
+    orcid: "https://orcid.org/0009-0006-8168-9648"
+    affiliation: "Independent Researcher, Spokane, Washington, USA"
+repository-code: "https://github.com/0thernes/erdos-142-pfr-bohr-skew-corners-and-paley-chains"
+license: Apache-2.0
+keywords:
+  - additive combinatorics
+  - Erdos problem 142
+  - Polynomial Freiman-Ruzsa conjecture
+  - Marton conjecture
+  - regular Bohr sets
+  - Kelley-Meka spectral positivity
+  - Croot-Sisask almost-periodicity
+  - Furstenberg-Sarkozy theorem
+  - Paley chains
+  - skew corners
+  - Sherali-Adams hierarchy
+  - Lean 4
+  - formal verification

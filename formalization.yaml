@@ -1,0 +1,32 @@
+schema_version: "1.0"
+archive_id: "0TH-2026-099"
+title: "Zero-Mathlib Lean 4 Formalization of Polynomial Freiman-Ruzsa over F_2^n, Bourgain Regular Bohr Sets & Kelley-Meka Spectral Positivity, Krachun's Multi-Prime Paley Chains Beyond 3/4, Skew-Corner Extremals, and 4-AP Sherali-Adams Round-2 Duals"
+author:
+  name: "Alexander Stephen Donahue"
+  orcid: "0009-0006-8168-9648"
+  affiliation: "Independent Researcher, Spokane, Washington, USA"
+repository: "https://github.com/0thernes/erdos-142-pfr-bohr-skew-corners-and-paley-chains"
+license_code: "Apache-2.0"
+license_docs: "CC-BY-4.0"
+toolchain: "leanprover/lean4:v4.36.0"
+mathlib: false
+auto_implicit: false
+warning_as_error: true
+zero_sorry: true
+zero_native_decide: true
+zero_custom_axioms: true
+permitted_axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+metrics:
+  lean_files: 14
+  lean_lines: 20578
+  lean_declarations: 594
+  headline_theorems: 42
+  negative_controls: 8
+  palomar_targets: 14
+  python_oracle_checks: 83
+  python_zero_float_ast_audited: true
+peer_reviewed: false
+erdos_142_status: "OPEN_WORLDWIDE"

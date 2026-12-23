@@ -1,0 +1,47 @@
+name: Verify Lean 4, Leanchecker, and Zero-Float Oracle
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install elan and pinned Lean toolchain
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Build zero-Mathlib Lean 4 libraries (warningAsError = true)
+        run: |
+          lake build PFRFrontier Challenge Solution
+
+      - name: Audit axioms strictly within [propext, Classical.choice, Quot.sound]
+        run: |
+          lake env lean VerifyAxioms.lean > /tmp/axioms.txt
+          cat /tmp/axioms.txt
+          if grep -E "sorryAx|ofReduceBool|trustCompiler" /tmp/axioms.txt; then
+            echo "FORBIDDEN AXIOM DETECTED"
+            exit 1
+          fi
+          diff -u audit_artifacts/verify_axioms_output.txt /tmp/axioms.txt
+
+      - name: Independent kernel re-verification (leanchecker --fresh)
+        run: |
+          lake env leanchecker --fresh PFRFrontier
+          lake env leanchecker --fresh Solution
+
+      - name: Run AST-audited zero-float Python oracle and live Lean tamper test
+        run: |
+          python3 scripts/verify_pfr_frontier.py --tamper-test
+
+      - name: Verify SHA-256 checksums
+        run: |
+          sha256sum -c CHECKSUMS.sha256

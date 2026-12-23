@@ -1,0 +1,577 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{microtype}
+\usepackage{placeins}
+\usepackage[obeyspaces,spaces]{url}
+\makeatletter
+\g@addto@macro{\UrlBreaks}{\do\_\do\/\do\-\do\.}
+\makeatother
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\emergencystretch=2em
+\raggedbottom
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\code}[1]{\ifmmode\text{\footnotesize\ttfamily #1}\else{\footnotesize\texttt{\nolinkurl{#1}}}\fi}
+\newcommand{\cmd}[1]{{\footnotesize\texttt{\nolinkurl{#1}}}}
+
+\title[PFR, Regular Bohr \& Kelley--Meka, Krachun Paley Chains, Skew Corners \& SA R2]{%
+A Zero-Mathlib Lean~4 Formalization of Polynomial Freiman--Ruzsa over \texorpdfstring{$\F_2^{\lowercase{n}}$}{F2^n},
+Bourgain Regular Bohr Sets and Kelley--Meka Spectral Positivity,
+Krachun's Multi-Prime Paley Chains Beyond \texorpdfstring{$3/4$}{3/4},
+Skew-Corner Extremals, and 4-AP Sherali--Adams Round-2 Duals}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington, USA}
+\email{0\_0@0thernes.art}
+\urladdr{https://orcid.org/0009-0006-8168-9648}
+
+\subjclass[2020]{Primary 11B30, 11B25, 11B75, 05D10; Secondary 11A07, 90C27, 68V20}
+\keywords{Additive combinatorics, Erd\H{o}s Problem \#142, Polynomial Freiman--Ruzsa theorem,
+Marton's conjecture, regular Bohr sets, Kelley--Meka spectral positivity, Croot--Sisask
+almost-periodicity, Furstenberg--S\'ark\"ozy theorem, Paley chains, skew corners,
+Sherali--Adams hierarchy, Lean 4 formalization}
+
+\date{December 23, 2026}
+
+\begin{document}
+
+\begin{abstract}
+We present a self-contained, zero-Mathlib Lean \cmd{v4.36.0} formalization
+(14~files, 20{,}578~lines, 594~declarations, 64~axiom-audited headline, control, and Palomar
+discharges, zero \cmd{sorry}, zero \cmd{admit}, zero \cmd{native_decide}, zero custom axioms,
+independently re-checked via \cmd{leanchecker --fresh}) uniting four structural pillars of
+additive combinatorics surrounding Erd\H{o}s Problem~\#142.
+First, we formalize an unconditional zero-Mathlib proof of the Gowers--Green--Manners--Tao
+Polynomial Freiman--Ruzsa Theorem (Marton's Conjecture) over $\F_2^n$, replacing real
+logarithms and topological compactness with a cleared-denominator integer $\tau$-functional
+($\eta = 1/25$), a finite natural-number descent potential, double Marton fibring, and
+three-way cyclic entropic Balog--Szemer\'edi--Gowers to prove that every nonempty
+$A \subseteq \F_2^n$ with $|A \oplus A| \le K|A|$ is covered by at most $2K^{32}$ translates
+of a subgroup $H \le \F_2^n$ of size $|H| \le |A|$.
+Second, we formalize Bourgain's~(1999) Regular Bohr Sets on $\Z/N\Z$ (pigeonhole lower bound,
+doubling, pure-\cmd{Nat} Vitali covering, existence, $L^1$ convolution smoothing, shift
+density transfer, and local-to-global 3-AP transfer), physical-space Kelley--Meka~(2023)
+spectral positivity $\sum_d (f \circ f)(d)^k \ge 0$ for \emph{every} even and odd integer
+$k \ge 1$ via an exact sum-of-squares identity plus $L^2$ sifting and additive energy, and
+all-group Croot--Sisask~(2010) $L^{2p}$ almost-periodicity on arbitrary cyclic groups $\Z/N\Z$.
+Third, we give the first machine-checked formalization of Dmitry Krachun's~(August 2026,
+\cmd{arXiv:2608.01325}) multi-prime Paley-chain breakthrough crossing Imre Ruzsa's
+42-year-old $3/4$ Furstenberg--S\'ark\"ozy barrier, proving from scratch B\'ezout's identity,
+Fermat's Little Theorem, Paley tournament anti-symmetry ($p \equiv 3 \pmod 4$), the $p$-adic
+ranked-block lemma, universal $k$-prime CRT plus Archimedean gluing with zero pigeonhole loss,
+certification of all ten Krachun Paley chains, and the pure-integer infinite-family theorem
+$\forall K,\ \exists N \ge K,\ \exists A \subseteq [0, N)$ square-difference-free with
+$N^{752} < |A|^{1000}$ and $N^3 < |A|^4$.
+Fourth, we prove a square-root-free Walsh--Fourier potential bound
+$(n+1)|S|^2 \le 16|B|2^{3n} \le 16 \cdot 16^n$ for skew-corner-free $S \subseteq \F_2^n \times \F_2^n$,
+two infinite lower-bound families ($|S| = (n+1)2^{n-1}$ on $\F_2^n$ and $|S| = 3m$ on $\Z/2m\Z$),
+and eight pure-kernel exact small-group skew-corner determinations exposing non-isomorphic
+group splittings ($\mathrm{sc}(\Z/4\Z)=4 < 6=\mathrm{sc}(\F_2^2)$ and
+$\mathrm{sc}(\Z/8\Z)=12 < 16=\mathrm{sc}(\F_2^3)$), classical-corner separation
+($5 < 12 \le \mathrm{cor}(\Z/5\Z)$), a non-monotonic phase dip
+($\mathrm{sc}(\Z/6\Z)=9 > 7=\mathrm{sc}(\Z/7\Z) < 12=\mathrm{sc}(\Z/8\Z)$), and the first
+prime breaking $\mathrm{sc}(\Z/p\Z)=p$ ($\mathrm{sc}(\Z/11\Z)=15 > 11$); alongside this we
+prove universal all-$p \ge 3$, all-$n \ge 1$ analytic Sherali--Adams Round-2 ($\mathrm{SA}_{R2}$)
+duals on $(\Z/p\Z)^n$ strictly beating Round-1 $\mathrm{LP}_1$ ($9/13 < 3/4$ on $\F_5^n$),
+exact integer $\mathrm{SA}_{R2}$ duals on $[7], [11], [12], [13]$, and all-$N$ subadditive
+4-AP density bounds $7\sum_{x<N} y_x \le (5N+12)D$ and $13\sum_{x<N} y_x \le (9N+48)D$.
+Eight machine-checked non-vacuity witnesses and negative controls plus an AST-audited
+zero-float Python oracle (83~exact checks and a live Lean tamper test) audit every layer.
+\emph{Epistemic disclaimer:} This monograph is not peer reviewed, and Erd\H{o}s Problem~\#142
+remains open worldwide.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Honest Epistemic Scope}
+
+Erd\H{o}s Problem~\#142 asks for an asymptotic formula for $r_k(N)$, the maximum cardinality
+of a subset of $\{1,\dots,N\}$ containing no nontrivial $k$-term arithmetic progression
+($k \ge 3$), carrying a \$10{,}000 prize offered by Paul Erd\H{o}s. Following
+Roth~\cite{roth1953}, Szemer\'edi~\cite{szemeredi1975}, Behrend~\cite{behrend1946},
+Bourgain~\cite{bourgain1999}, and Gowers~\cite{gowers2001}, modern progress toward sharper
+bounds on $r_3(N)$ and $r_k(N)$ rests on four interlocking pillars:
+\begin{enumerate}
+\item \emph{Inverse additive structure} (Polynomial Freiman--Ruzsa / Marton's Conjecture~\cite{ggmt2025});
+\item \emph{Local physical-space density increment machinery on $\Z/N\Z$} (Bourgain's Regular Bohr
+Sets~\cite{bourgain1999}, Croot--Sisask $L^{2p}$ almost-periodicity~\cite{croot_sisask2010},
+and Kelley--Meka spectral positivity and sifting~\cite{kelley_meka2023,bloom_sisask2023});
+\item \emph{Lower-bound construction barriers for polynomial/arithmetic avoidance}
+(Furstenberg~\cite{furstenberg1977}, S\'ark\"ozy~\cite{sarkozy1978}, Ruzsa~\cite{ruzsa1984},
+and Dmitry Krachun's August 2026 multi-prime Paley-chain breakthrough~\cite{krachun2026});
+\item \emph{Bilinear/higher-order pattern extremals and LP/lift-and-project dual hierarchies}
+(skew-corner-free sets~\cite{pratt2023,pohoata_zakharov2024,jaber_lovett_ostuni2024} and
+Sherali--Adams Round-2 duals~\cite{sherali_adams1990} for 4-term arithmetic progressions).
+\end{enumerate}
+
+\textbf{Honest Scope Boundary.} Nothing in this monograph resolves Erd\H{o}s Problem~\#142,
+which remains \emph{open worldwide}. Rather, this work (Archive ID \cmd{0TH-2026-099}, Results
+\cmd{R322}--\cmd{R325}) delivers a single, completely self-contained, zero-Mathlib Lean~4
+foundation verifying all four pillars from pure integer and finite-combinatorial primitives,
+closing concrete formalization gaps in the additive-combinatorics infrastructure needed for
+future machine-checked density-increment and $U^3$/4-AP attacks. Every result is classified
+honestly in \cmd{CLAIMS.md} and \cmd{STATEMENT_FIDELITY.md}: Pillars~1--3 are standalone
+zero-Mathlib formalizations of landmark theorems (Class~E), while Pillar~4 combines new
+square-root-free proofs, exact finite-group extremal classifications, and exact integer
+$\mathrm{SA}_{R2}$ dual certificates (Classes~B and~C).
+
+\begin{table}[htbp]
+\centering
+\caption{Overview of the four Lean \cmd{v4.36.0} pillars in \cmd{PFRFrontier} (zero Mathlib, zero \cmd{sorry}, zero \cmd{native_decide}, zero custom axioms).}
+\label{tab:overview}
+\footnotesize
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{4.0cm}rr>{\raggedright\arraybackslash}p{5.4cm}@{}}
+\toprule
+Pillar & Primary Module(s) & Lines & Decls & Headline Theorem(s) \\
+\midrule
+1 (\cmd{R322}) & \cmd{Core}--\cmd{PFR_F2} (6 files) & 11{,}953 & 255 & \code{pfr_f2_unconditional} ($|T| \le 2K^{32}$) \\
+2 (\cmd{R323}) & \cmd{RegularBohrAndKelleyMeka} & 3{,}092 & 117 & \code{bourgain_regular_bohr_exists}, \code{kelley_meka_spectral_positivity_zmod}, \code{croot_sisask_l2p_zmod} \\
+3 (\cmd{R324}) & \cmd{KrachunPaleyChains} & 1{,}623 & 68 & \code{krachun_glued_set_square_diff_free}, \code{krachun_breaks_ruzsa_three_quarters_infinitely_often} \\
+4 (\cmd{R325}) & \cmd{SkewCornersAndSA4AP} & 3{,}304 & 118 & \code{skew_corner_f2_potential_bound}, \code{sc_Z11_eq}, \code{sa_r2_fpn_strict_improvement}, \code{sa_r2_4ap_all_N_subadditive} \\
+Audit & \cmd{NonVacuityAndControls}, \cmd{Challenge}, \cmd{Solution}, \cmd{VerifyAxioms}, \cmd{PFRFrontier} & 606 & 36 & 8 controls, 14 Palomar specs/discharges, 64 axiom audits \\
+\midrule
+\textbf{Total} & \textbf{14 Lean files} & \textbf{20{,}578} & \textbf{594} & \textbf{100\% \cmd{leanchecker --fresh} GREEN; 83/83 zero-float oracle checks} \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+\section{Pillar 1 (R322): Unconditional Zero-Mathlib PFR over \texorpdfstring{$\F_2^n$}{F2^n}}
+
+Gowers, Green, Manners, and Tao~\cite{ggmt2025} proved Marton's Conjecture (the Polynomial
+Freiman--Ruzsa Theorem) over $\F_2^n$ by minimizing the entropic functional
+$\tau[X_1; X_2] = d[X_1; X_2] + \eta\bigl(d[X_1; X_1^0] + d[X_2; X_2^0]\bigr)$ over all
+$\F_2^n$-valued random variables $(X_1, X_2)$ using compactness of the probability simplex,
+real-valued Shannon entropy $H(X) = -\sum p(x)\log_2 p(x)$, and submodularity/fibring.
+Translating that proof directly into Lean normally requires Mathlib's measure theory,
+real analysis, topology, and compactness infrastructure.
+
+In \cmd{PFRFrontier/Core.lean}, \cmd{EntropyCore.lean}, \cmd{RuzsaDistanceAndFibring.lean},
+\cmd{SubgroupAndCovering.lean}, \cmd{ConditionalRuzsaAndBSG.lean}, and \cmd{PFR_F2.lean}
+(11{,}953~lines, 255~declarations), we eliminate \emph{all} real analysis, measure theory,
+and topological compactness via four exact integer constructions:
+
+\begin{enumerate}
+\item \textbf{Integer-scaled rational distributions and dyadic entropy numerator.}
+A finite distribution $X \in \code{Dist}(2^n)$ consists of a positive denominator $D \in \N_{>0}$
+and integer weights $w : \N \to \N$ summing to $D$ on $[0, 2^n)$. Using a monotone integer
+surrogate $\code{lg2}(M, k)$ of $M \log_2 k$ with exact precision $M \ge 100$ (proved via pure
+integer bounds on powers of $2$), we define cleared-denominator Shannon entropy
+$\code{entNum}(M, n, X) \in \Z$ and entropic Ruzsa distance numerator
+$\code{ruzsaNum}(M, n, X, Y) = 2\code{entNum}(M, n, X \oplus Y) - \code{entNum}(M, n, X) - \code{entNum}(M, n, Y)$,
+satisfying exact symmetry, non-negativity up to $O(1/M)$ quantization error, and the
+cleared-denominator Ruzsa triangle inequality.
+\item \textbf{Elimination of compactness via well-founded \cmd{Nat} descent.}
+Instead of assuming the infimum of $\tau$ is attained, we fix a rational tolerance denominator
+$E_{\mathrm{den}} > 0$ and define the nonnegative integer potential
+\[
+  \code{tauPot}(M, n, E_{\mathrm{den}}, X_1^0, X_2^0, X_1, X_2) \in \N
+\]
+scaling $\tau + \text{shift}$ into a discrete lattice of step $1 / (1000\, E_{\mathrm{den}})$.
+If $(X_1, X_2)$ is not an $\varepsilon$-minimizer (\code{tauLePlusEps}), then some pair
+$(Y_1, Y_2)$ strictly decreases \code{tauPot} by at least $1$. Well-founded recursion on $\N$
+immediately proves termination (\code{tau_descent_terminates_f2}) without any topological
+compactness or Axiom of Choice on real infima.
+\item \textbf{Double Marton fibring and 3-way cyclic entropic BSG at $\eta = 1/25$.}
+Given an $\varepsilon$-minimizer $(X_1, X_2)$, we build the explicit four-copy product
+distribution $\Omega = (X_1 \times X_2) \times (X_1 \times X_2)$ and define
+$T_1 = X_1 \oplus X_2$, $T_2 = X_1 \oplus \tilde{X}_1$, $T_3 = X_1 \oplus \tilde{X}_2$,
+and $S = T_1 \oplus T_2 \oplus T_3$. Exact fiber-averaged $\tau$-bounds
+(\code{condRuzsa_tau_ge}, \code{bsg_tau_bound}, \code{triple_bsg_tau_bound}) cancel all
+product-of-denominators weights identically. Swap symmetry gives $I_3 = I_1$, double Marton
+fibring yields $I_1 + I_2 + I_3 \le 6\varepsilon + 15\eta k$, and three-way cyclic entropic
+BSG closes with a strict $52/125 > 0$ positive margin at $\eta = 1/25$, proving
+\code{tau_almost_min_implies_small_dist}:
+\[
+  1230\,E_{\mathrm{den}}\,\code{ruzsaNum}(M, n, X_1, X_2)
+  \le 53100\,M\,D_1 D_2 + 500000\,E_{\mathrm{den}}\,D_1 D_2.
+\]
+\item \textbf{Subgroup extraction and Ruzsa covering.}
+Choosing $M$ and $E_{\mathrm{den}}$ appropriately and applying \code{subgroup_from_small_self_dist_f2}
+together with the Ruzsa triangle inequality and Ruzsa covering lemma
+(\code{covering_from_subgroup_ruzsa_dist_f2}) extracts a genuine linear subgroup $H \le \F_2^n$
+and covering set $T$ obeying the unconditional polynomial bound:
+\end{enumerate}
+
+\begin{theorem}[Unconditional PFR over $\F_2^n$; \code{pfr_f2_unconditional}]
+\label{thm:pfr}
+For every $n, K \in \N$ and every nonempty subset $A \subseteq \F_2^n$ satisfying
+$|A \oplus A| \le K |A|$, there exist a subgroup $H \le \F_2^n$ with $|H| \le |A|$ and a
+translate set $T \subseteq \F_2^n$ with $|T| \le 2 K^{32}$ such that $A \subseteq T \oplus H$.
+\end{theorem}
+
+\begin{remark}[Exponent Trade-Off]
+The optimal GGMT exponent over $\F_2^n$ is $12$ (subsequently improved to $9$--$11$ in the
+literature). Choosing $\eta = 1/25$ and integer-cleared quantization margins yields a
+self-contained exponent $32$ with zero real-analytic dependencies and clean integer arithmetic.
+\end{remark}
+
+\FloatBarrier
+\section{Pillar 2 (R323): Bourgain Regular Bohr Sets, Kelley--Meka Spectral Positivity, and All-Group Croot--Sisask on \texorpdfstring{$\Z/N\Z$}{Z/NZ}}
+
+Whereas Pillar~1 operates over $\F_2^n$, the integer Erd\H{o}s~\#142 density-increment
+pipeline (Bourgain~\cite{bourgain1999}, Croot--Sisask~\cite{croot_sisask2010},
+Kelley--Meka~\cite{kelley_meka2023}, Bloom--Sisask~\cite{bloom_sisask2023}) operates in
+cyclic groups $\Z/N\Z$ where exact subgroups do not exist and must be replaced by \emph{regular
+Bohr sets}. In \cmd{PFRFrontier/RegularBohrAndKelleyMeka.lean} (3{,}092~lines, 117~declarations),
+we formalize all three analytic engines over arbitrary cyclic moduli $N > 0$ purely in
+integer arithmetic.
+
+\subsection{Discrete Regular Bohr Sets and Pure-\texorpdfstring{\cmd{Nat}}{Nat} Vitali Covering}
+For a modulus $N > 0$, frequency list $\Gamma = (\gamma_1, \dots, \gamma_d)$, and integer
+radius $\rho \ge 0$, define the discrete Bohr set
+\[
+  B(\Gamma, \rho) := \{x \in \Z/N\Z : \forall \gamma \in \Gamma,\ \operatorname{dist}_N(\gamma x) \le \rho\},
+  \qquad \operatorname{dist}_N(u) := \min(u \bmod N,\ N - (u \bmod N)).
+\]
+We prove the pigeonhole lower bound $N \le m^d |B(\Gamma, \rho)|$ whenever $N \le m(\rho+1)$
+(\code{bohr_pigeonhole_lower_bound}), the doubling bound $|B(\Gamma, 2\rho)| \le 4^d |B(\Gamma, \rho)|$
+(\code{bohr_doubling_bound}), and a completely discrete \cmd{Nat} Vitali covering lemma
+(\code{vitali_covering_bound}: any finite cover of $E \subseteq [0, U_0)$ by half-open integer
+intervals $[a_i, b_i)$ admits a pairwise-disjoint subcollection whose total length is at least
+$|E|/3$). Combining Vitali covering with dyadic doubling of $|B(\Gamma, \rho)|$ across
+$[R/2, R]$ proves Bourgain's Regular Bohr Existence Theorem:
+
+\begin{theorem}[Bourgain Regular Bohr Sets, Smoothing \& 3-AP Transfer]
+\label{thm:bohr}
+Verified in \code{bourgain_regular_bohr_exists}, \code{regular_bohr_convolution_smoothing}, and
+\code{regular_bohr_3ap_density_transfer}: for every $N > 0$, frequency list $\Gamma$ of length $d$, and scale $R \ge 8$:
+\begin{enumerate}
+\item There exists a regular radius $t \in [R/2, R]$ such that for every $h \in \N$ with
+$100(d+1)h \le R$,
+\[
+  R\,|B(\Gamma, t+h)| \le \bigl(R + 200(d+1)h\bigr)|B(\Gamma, t)|
+  \quad\text{and}\quad
+  R\,|B(\Gamma, t)| \le \bigl(R + 200(d+1)h\bigr)|B(\Gamma, t-h)|.
+\]
+\item Setting $B = B(\Gamma, t)$ and $B' = B(\Gamma, h)$ with $100(d+1)h \le R$, the
+$L^1$ convolution smoothing error obeys
+\[
+  R \sum_{x \in \Z/N\Z} \bigl|(\mathbf{1}_B * \mathbf{1}_{B'})(x) - |B'|\,\mathbf{1}_B(x)\bigr|
+  \le 400(d+1)h\,|B|\,|B'|,
+\]
+implying density preservation for every $A \subseteq B$ (\code{regular_bohr_shift_density_transfer}).
+\item For every $A \subseteq \Z/N\Z$ and all radii $t, h$, the sum over $x \in B$ of local
+3-AP counts inside $A \cap (x + B')$ is bounded above by $|B'| \cdot T_3(\Z/N\Z, A)$.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Physical-Space Kelley--Meka Spectral Positivity (All \texorpdfstring{$k \ge 1$}{k >= 1}) and \texorpdfstring{$L^2$}{L2} Sifting}
+A crucial ingredient of Kelley--Meka~\cite{kelley_meka2023} is that for any real-valued
+(here $\Z$-valued) function $f$ on $\Z/N\Z$ and \emph{any} integer exponent $k \ge 1$---including
+\emph{odd} $k$!---the $k$-th moment of the autocorrelation $(f \circ f)(d) := \sum_x f(x)f(x+d)$
+is nonnegative. In standard Fourier analysis this follows from Parseval's identity
+$\sum_d (f \circ f)(d)^k = N^{1-k} \sum_{\xi_1+\cdots+\xi_k=0} \prod |\widehat{f}(\xi_j)|^2 \ge 0$,
+which normally invokes complex roots of unity. We prove an exact \emph{pure-integer,
+choice-free} physical-space sum-of-squares identity (\code{kelley_meka_spectral_sos_identity},
+axioms strictly \cmd{[propext, Quot.sound]}):
+
+\begin{theorem}[Kelley--Meka Spectral Positivity \& Sifting]
+\label{thm:km}
+Verified in \code{kelley_meka_spectral_sos_identity}, \code{kelley_meka_spectral_positivity_zmod},
+and \code{kelley_meka_sifting_zmod}: for every $N > 0$, every $f : \Z/N\Z \to \Z$, and every $m \ge 0$:
+\[
+  \sum_{d \in \Z/N\Z} \bigl((f \circ f)(d)\bigr)^{m+1}
+  \;=\;
+  \sum_{(s_1,\dots,s_m) \in (\Z/N\Z)^m}
+  \left(\sum_{x \in \Z/N\Z} f(x)\prod_{j=1}^m f(x + s_j)\right)^{\!2}
+  \;\ge\; 0.
+\]
+Consequently $\sum_{d \in \Z/N\Z} (f \circ f)(d)^k \ge 0$ for every integer $k \ge 1$ (even or odd).
+Moreover, for all $A, B \subseteq \Z/N\Z$ and $f : \Z/N\Z \to \Z$,
+$\bigl(\sum_{x \in A} (\mathbf{1}_B * f)(x)\bigr)^2 \le |A| \sum_x (\mathbf{1}_B * f)(x)^2$
+and $\sum_x (\mathbf{1}_A * \mathbf{1}_A)(x)^2 = \sum_d (\mathbf{1}_A \circ \mathbf{1}_A)(d)^2$.
+\end{theorem}
+
+\subsection{All-Group Croot--Sisask \texorpdfstring{$L^{2p}$}{L2p} Almost-Periodicity on \texorpdfstring{$\Z/N\Z$}{Z/NZ}}
+Using exact base-$|A|$ tuple enumeration, non-singleton collision counting
+(\code{count_non_singleton_tuples_le}), an integer Marcinkiewicz--Zygmund even-moment bound
+(\code{iid_mean_zero_even_moment_bound}), Markov's inequality, and double-counting pigeonhole
+over shifted $k$-tuples in $(A + S)^k$, we generalize our earlier $\F_2^n$-only formalization
+to arbitrary cyclic groups $\Z/N\Z$:
+
+\begin{theorem}[All-Group Croot--Sisask on $\Z/N\Z$; \code{croot_sisask_l2p_zmod}]
+\label{thm:cs}
+For every $N > 0$, nonempty $A, S \subseteq \Z/N\Z$, $B \subseteq \Z/N\Z$, and $p, k \ge 1$,
+there exists $T \subseteq S$ satisfying $|A|^k |S| \le 2|A+S|^k |T|$ such that for all
+$t_1, t_2 \in T$,
+\[
+  \sum_{x \in \Z/N\Z} \bigl(k\,(\mathbf{1}_A * \mathbf{1}_B)(x + t_1 - t_2) - k\,(\mathbf{1}_A * \mathbf{1}_B)(x)\bigr)^{2p}
+  \;\le\; 2^{2p+2}\,N\,k^p\,p^{2p}\,|A|^{2p}.
+\]
+\end{theorem}
+
+\FloatBarrier
+\section{Pillar 3 (R324): World-First Formalization of Krachun's Multi-Prime Paley Chains Breaking Ruzsa's \texorpdfstring{$3/4$}{3/4} Barrier}
+
+By the Furstenberg--S\'ark\"ozy theorem~\cite{furstenberg1977,sarkozy1978}, every
+square-difference-free subset $A \subseteq [0, N)$ has density $o(1)$. In 1984,
+Ruzsa~\cite{ruzsa1984} constructed square-difference-free sets of size $\gg N^{0.733077\dots}$
+by combining base-$q$ expansions with a $7$-element block mod $65$, while remarking that his
+product-modulus framework hit a structural barrier at exponent $3/4 = 0.75$. For 42~years no
+construction broke $N^{3/4}$. In August 2026, Dmitry Krachun~\cite{krachun2026} broke Ruzsa's
+$3/4$ barrier, achieving $\liminf (\log D(N)/\log N) \ge \alpha_* \approx 0.7527964558\dots$
+via \emph{Paley chains} mod primes $p \equiv 3 \pmod 4$, $p$-adic ranked blocks, and
+multi-prime CRT plus Archimedean rank gluing.
+
+In \cmd{PFRFrontier/KrachunPaleyChains.lean} (1{,}623~lines, 68~declarations), we formalize
+Krachun's entire proof completely from scratch with zero Mathlib and zero \cmd{Real}:
+
+\begin{enumerate}
+\item \textbf{Elementary number theory and Paley tournament anti-symmetry.}
+We prove B\'ezout's identity (\code{int_bezout}), Euclid's lemma (\code{prime_dvd_mul}),
+Fermat's Little Theorem (\code{fermat_little_theorem}) via permutation of $\{1,\dots,p-1\}$,
+and the fact that $-1$ is a quadratic non-residue for every prime $p \equiv 3 \pmod 4$,
+yielding Paley tournament anti-symmetry (\code{paley_tournament_antisymmetry}): no nonzero
+residue $a \pmod p$ satisfies both $a \in \square_p$ and $-a \in \square_p$.
+\item \textbf{$p$-adic ranked-block lemma (\code{padic_ranked_block_lemma}, \code{padic_block_card}).}
+Call a list $C = [c_0, \dots, c_{t-1}]$ of distinct residues in $[0, p)$ a \emph{Paley chain}
+(\code{IsPaleyChain}) if every forward difference $c_j - c_i \pmod p$ ($i < j$) is a
+quadratic non-residue mod $p$. For any height $e \ge 0$, define the $p$-adic block
+$\mathcal{B}(p, C, e) \subseteq [0, p^{2e})$ of integers whose base-$p^2$ digits all lie in
+$C \pmod p$ (the odd $p$-adic digits being completely free!), equipped with the base-$|C|$
+lexicographic rank $\operatorname{rank}_{p,C,e}(x) \in [0, |C|^e)$. Whenever
+$x, y \in \mathcal{B}(p, C, e)$ satisfy $x + s^2 \equiv y \pmod{p^{2e}}$ with $x \neq y$,
+the lowest base-$p^2$ coordinate where $x$ and $y$ differ cannot have equal mod-$p$ residues
+(otherwise $p \mid (y-x) = s^2 \Rightarrow p^2 \mid (y-x)$, forcing equal base-$p^2$ digits!),
+and the residue difference is a nonzero square mod $p$, which by the Paley-chain property
+forces a \emph{strict rank drop} $\operatorname{rank}(y) < \operatorname{rank}(x)$! Meanwhile
+$|\mathcal{B}(p, C, e)| = (|C|\,p)^e$ exactly.
+\item \textbf{Universal $k$-prime CRT + Archimedean gluing with zero pigeonhole loss
+(\code{krachun_glued_set_square_diff_free}).}
+Given any list of pairwise distinct prime configurations $(p_i, C_i, e_i)$, set
+$M = \prod p_i^{2e_i}$, $R = 1 + \sum |C_i|^{e_i}$, and $N = M \cdot R$, and define
+\[
+  A := \bigl\{z \in [0, N) : \forall i,\ (z \bmod p_i^{2e_i}) \in \mathcal{B}(p_i, C_i, e_i)
+  \;\text{and}\; \lfloor z / M \rfloor = \sum_i \operatorname{rank}_{p_i, C_i, e_i}(z \bmod p_i^{2e_i})\bigr\}.
+\]
+If $z_1 < z_2$ in $A$ differed by a square $s^2$, then $z_1 \equiv z_2 \pmod M$ would force
+equal ranks hence $z_1 = z_2$, while $z_1 \not\equiv z_2 \pmod M$ forces a strict rank drop
+in at least one prime coordinate and non-increase in all others, giving
+$\lfloor z_2/M \rfloor < \lfloor z_1/M \rfloor$, contradicting $z_1 < z_2$! Thus $A$ is
+100\% square-difference-free on $[0, N)$ and satisfies $|A| = \prod (|C_i|\,p_i)^{e_i}$
+\emph{exactly} (zero pigeonhole loss).
+\item \textbf{Pure-kernel certification of all 10 Krachun Paley chains and 20-bit interval squaring.}
+Table~\ref{tab:krachun} lists all ten Krachun Paley chains certified in Lean via pure-kernel
+\cmd{decide} (zero \cmd{native_decide}) together with their exact $2^{256}$-scaled integer
+logarithm certificates verified by a 20-bit interval squaring engine (\code{normLo}, \code{normHi}).
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\caption{All ten Krachun Paley chains certified in \cmd{KrachunPaleyChains.lean} (zero \cmd{native_decide}), with scaling multiplicities $c_i$ ($e_i = c_i m$) and exact $2^{256}$-scaled log certificates $2^{L_i} \le (|C_i|p_i)^{256}$ and $p_i^{256} \le 2^{U_i}$. Weighted totals per $m$: $L = \sum c_i L_i = 7{,}393{,}598$, $U_N = \sum 2 c_i U_i + 262{,}144 = 9{,}830{,}742$, giving $L/U_N = 0.7520895\ldots > 0.752 > 3/4$.}
+\label{tab:krachun}
+\footnotesize
+\begin{tabular}{@{}rrlrrrr@{}}
+\toprule
+Prime $p_i$ & $|C_i|$ & Certified Paley Chain $C_i$ & $c_i$ & $L_i$ & $U_i$ & $U_{|C_i|}$ \\
+\midrule
+3   & 2  & $[1, 0]$ & 1020 & 661  & 406  & 257 \\
+7   & 3  & $[2, 1, 0]$ & 645  & 1124 & 719  & 406 \\
+11  & 4  & $[5, 4, 1, 0]$ & 511  & 1397 & 886  & 513 \\
+19  & 5  & $[5, 7, 17, 1, 0]$ & 440  & 1681 & 1088 & 595 \\
+23  & 5  & $[2, 13, 9, 1, 0]$ & 440  & 1752 & 1159 & 595 \\
+31  & 7  & $[10, 9, 2, 5, 8, 1, 0]$ & 364  & 1986 & 1269 & 719 \\
+43  & 7  & $[11, 14, 41, 16, 10, 1, 0]$ & 364  & 2107 & 1390 & 719 \\
+59  & 9  & $[29, 20, 26, 4, 22, 17, 28, 1, 0]$ & 322  & 2317 & 1506 & 812 \\
+71  & 9  & $[38, 49, 9, 30, 6, 20, 37, 1, 0]$ & 322  & 2385 & 1575 & 812 \\
+103 & 11 & $[19, 93, 17, 61, 2, 92, 59, 29, 64, 1, 0]$ & 295  & 2597 & 1712 & 886 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{theorem}[Krachun Breaks Ruzsa's $3/4$ Barrier Infinitely Often]
+\label{thm:krachun}
+Verified in \code{krachun_breaks_ruzsa_three_quarters_infinitely_often}: for every $K \in \N$,
+there exist $N \ge K$ and a square-difference-free subset $A \subseteq [0, N)$ satisfying both
+\[
+  N^{752} < |A|^{1000} \qquad\text{and}\qquad N^3 < |A|^4.
+\]
+\end{theorem}
+
+\FloatBarrier
+\section{Pillar 4 (R325): Skew-Corner Extremals and 4-AP Sherali--Adams Round-2 Duals}
+
+\cmd{PFRFrontier/SkewCornersAndSA4AP.lean} (3{,}304~lines, 118~declarations) unites two
+distinct frontiers connected to higher-order progressions and Erd\H{o}s~\#142:
+Part~A analyzes \emph{skew-corner-free sets} (introduced by Pratt~\cite{pratt2023} and
+studied by Pohoata--Zakharov~\cite{pohoata_zakharov2024} and
+Jaber--Lovett--Ostuni~\cite{jaber_lovett_ostuni2024}), while Part~B establishes universal
+and finite-block exact integer \emph{Sherali--Adams Round-2} ($\mathrm{SA}_{R2}$)~\cite{sherali_adams1990}
+dual bounds breaking the trivial $3/4$ LP barrier for 4-term arithmetic progressions.
+
+\subsection{Part A: Square-Root-Free Skew-Corner Potential Bound, Infinite Families, and Exact Group Splittings}
+A subset $S \subseteq G \times G$ of a finite abelian group $G$ is \emph{skew-corner-free}
+if there do not exist $x, y, y' \in G$ and $a \in G \setminus \{0\}$ such that
+$(x, y), (x, y+a), (x+a, y') \in S$. Let $\mathrm{sc}(G)$ denote the maximum cardinality of a
+skew-corner-free subset of $G \times G$, and let $B = \{x \in G : \exists y,\, (x,y) \in S\}$
+be its column projection.
+
+\begin{theorem}[Square-Root-Free Walsh--Fourier Potential Bound on $\F_2^n$]
+\label{thm:skew-upper}
+Verified in \code{skew_corner_f2_potential_bound} and \code{skew_corner_f2_walsh_bound}:
+for every $n \in \N$ and every skew-corner-free $S \subseteq \F_2^n \times \F_2^n$ with
+column projection $B$,
+\[
+  (n + 1)\,|S|^2 \;\le\; 16\,|B|\,2^{3n} \;\le\; 16 \cdot 16^n
+  \qquad\text{and}\qquad
+  n\,|S|^2 \;\le\; 144 \cdot 16^n.
+\]
+\end{theorem}
+
+\noindent\textit{Proof architecture.} Using Walsh--Fourier orthogonality and Parseval's
+identity (\code{walsh_parseval}, \code{walsh_autocorr_identity}), any skew-corner-free $S$
+with $|S| > 2 \cdot 2^n$ admits a nonzero character $\gamma \in \F_2^n \setminus \{0\}$
+with $2 \cdot 2^n |\widehat{B}(\gamma)| \ge |S|$ (\code{skew_corner_f2_large_fourier}).
+Splitting $\F_2^n$ into the hyperplane $\ker(\chi_\gamma) \cong \F_2^{n-1}$ and its coset
+via explicit bit-insertion/removal isomorphisms (\code{insertBit}, \code{removeBit}) yields
+two skew-corner-free slices $S_0, S_1 \subseteq \F_2^{n-1} \times \F_2^{n-1}$ with
+$|S_0| + |S_1| = |S|$ and $|B_0| + |B_1| = |B|$ whose column-projection imbalance satisfies
+$|B_0 - B_1| = |\widehat{B}(\gamma)| \ge |S| / (2 \cdot 2^n)$. Applying the induction
+hypothesis to $S_0$ and $S_1$ and squaring the pure-integer inequality
+$n|S|^2 - 8 \cdot 2^{3n}|B| \le 2n|S_0||S_1|$ yields $n^2 |S|^2 \le 16(n-1)|B|2^{3n}$.
+Multiplying by $(n+1)$ and invoking $(n+1)(n-1) = n^2 - 1 < n^2$ closes the induction
+with \emph{zero square roots and zero \cmd{Real}}!
+
+Alongside Theorem~\ref{thm:skew-upper}, we construct two explicit infinite lower-bound
+families (\code{skew_corner_f2_lower_family}: $|S| = (n+1)2^{n-1}$ on $\F_2^n$ for all $n \ge 1$;
+\code{skew_corner_z2m_lower_family}: $|S| = 3m$ on $\Z/2m\Z$ for all $m \ge 3$), prove the
+universal Cayley clique-translate bound $|A| \cdot |K| \le |G|$ for independent sets $A$
+and cliques $K$ (\code{cayley_indep_mul_clique_le_Z}, \code{cayley_indep_mul_clique_le_F2}),
+and combine it with binary-tree (\code{allPow2}) pure-kernel clique-cover verification
+(zero \cmd{native_decide}) to determine $\mathrm{sc}(G)$ \emph{exactly} across eight
+finite abelian groups (Table~\ref{tab:skew}):
+
+\begin{table}[htbp]
+\centering
+\caption{Exact pure-kernel skew-corner values $\mathrm{sc}(G)$ certified without \cmd{native_decide} in \cmd{SkewCornersAndSA4AP.lean}.}
+\label{tab:skew}
+\begin{tabular}{@{}lccl@{}}
+\toprule
+Group $G$ & $|G|$ & Exact $\mathrm{sc}(G)$ & Structural Phenomenon Certified in Lean \\
+\midrule
+$\Z/4\Z$  & 4  & \textbf{4}  & Baseline cyclic value ($\mathrm{sc}(\Z/4\Z) = 4$) \\
+$\F_2^2$  & 4  & \textbf{6}  & \textbf{Order-4 group splitting:} $\mathrm{sc}(\Z/4\Z) = 4 < 6 = \mathrm{sc}(\F_2^2)$ \\
+$\Z/5\Z$  & 5  & \textbf{5}  & \textbf{Classical corner separation:} $\mathrm{sc}(\Z/5\Z) = 5 < 12 \le \mathrm{cor}(\Z/5\Z)$ \\
+$\Z/6\Z$  & 6  & \textbf{9}  & Matches $3m$ family ($m=3$) \\
+$\Z/7\Z$  & 7  & \textbf{7}  & \textbf{Non-monotonic phase dip:} $9 > 7 < 12$ across $N=6,7,8$ \\
+$\Z/8\Z$  & 8  & \textbf{12} & Matches $3m$ family ($m=4$) \\
+$\F_2^3$  & 8  & \textbf{16} & \textbf{Order-8 group splitting:} $\mathrm{sc}(\Z/8\Z) = 12 < 16 = \mathrm{sc}(\F_2^3)$ \\
+$\Z/11\Z$ & 11 & \textbf{15} & \textbf{First prime anomaly:} breaks $\mathrm{sc}(\Z/p\Z)=p$ ($15 > 11$)! \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Part B: Universal \texorpdfstring{$(\Z/p\Z)^n$}{(Z/pZ)^n} and All-\texorpdfstring{$N$}{N} Integer 4-AP Sherali--Adams Round-2 Duals}
+The Round-1 linear programming relaxation $\mathrm{LP}_1$ for 4-AP-free subsets of $[N]$
+permits the constant vector $y_x = 3/4$, stalling at density $3/4$ (and at $(p-2)/(p-1)$
+for $(p-1)$-AP-free sets on $(\Z/p\Z)^n$). Lifting every progression constraint by $x_v$ and
+$(1 - x_v)$ defines the Sherali--Adams Round-2 relaxation $\mathrm{SA}_{R2}$
+(\code{IsSAR2_Fpn} and \code{IsSAR2_4AP}, integer-scaled by denominator $D > 0$). We prove
+both a universal analytic dual over $(\Z/p\Z)^n$ and exact integer duals over $[N]$:
+
+\begin{theorem}[Universal $(\Z/p\Z)^n$ and All-$N$ Integer 4-AP $\mathrm{SA}_{R2}$ Duals]
+\label{thm:sa-r2}
+Verified in \code{sa_r2_fpn_strict_improvement}, \code{sa_r2_4ap_7_le_5},
+\code{sa_r2_4ap_11_le_8}, \code{sa_r2_4ap_12_le_60_7}, \code{sa_r2_4ap_13_le_9}, and
+\code{sa_r2_4ap_all_N_subadditive}:
+\begin{enumerate}
+\item For every integer $p \ge 3$, every $n \ge 1$, and every $\mathrm{SA}_{R2}$-feasible
+$(y, z)$ for $(p-1)$-AP-free sets on $(\Z/p\Z)^n$ with denominator $D > 0$,
+\[
+  (p^2 - 3p + 3)\sum_{x < p^n} y(x) \;\le\; (p - 2)^2\,p^n\,D,
+\]
+which strictly improves $\mathrm{LP}_1 = \frac{p-2}{p-1}\,p^n$ since
+$(p-2)^2(p-1) < (p-2)(p^2 - 3p + 3)$. At $p = 5$ this yields $13 \sum y \le 9 \cdot 5^n D$
+(density $9/13 \approx 0.6923 < 3/4$, \code{sa_r2_f5n_beats_three_quarters}).
+\item For every integer 4-AP $\mathrm{SA}_{R2}$-feasible $(y, z)$ on $[N]$ with denominator $D > 0$:
+\begin{align*}
+  N = 7:& \quad \sum_{x < 7} y(x) \le 5D \quad\text{(5 unit constraints; tight since $r_4(7)=5$)},\\
+  N = 11:& \quad \sum_{x < 11} y(x) \le 8D < \tfrac{33}{4}D \quad\text{(30 integer-weighted constraints)},\\
+  N = 12:& \quad 7\sum_{x < 12} y(x) \le 60D < 63D \quad\text{(38 integer-weighted constraints)},\\
+  N = 13:& \quad \sum_{x < 13} y(x) \le 9D \quad\text{(14 unit-weight lifted constraints, density $9/13$)}.
+\end{align*}
+\item By block subadditivity, for \emph{every} $N \in \N$ and every $\mathrm{SA}_{R2}$-feasible
+$(y, z)$ on $[N]$ (100\% choice-free, axioms strictly \cmd{[propext, Quot.sound]}),
+\[
+  7 \sum_{x < N} y(x) \;\le\; (5N + 12)\,D
+  \qquad\text{and}\qquad
+  13 \sum_{x < N} y(x) \;\le\; (9N + 48)\,D.
+\]
+\end{enumerate}
+\end{theorem}
+
+\FloatBarrier
+\section{Verification Architecture, Non-Vacuity Controls, and Connection to Erd\H{o}s~\#142}
+
+\subsection{Zero-Mathlib Lean 4 Kernel Audit and Independent Zero-Float Oracle}
+The entire codebase compiles under \cmd{leanprover/lean4:v4.36.0} with \cmd{autoImplicit = false},
+\cmd{warningAsError = true}, and zero external Lean dependencies:
+\begin{itemize}
+\item \cmd{lake build PFRFrontier Challenge Solution} succeeds with 0~errors and 0~warnings
+(14~Lean files, 20{,}578~lines, 594~declarations).
+\item \cmd{VerifyAxioms.lean} audits 64~declarations (42~headline theorems, 8~controls,
+14~Palomar \cmd{Solution} discharges): every single declaration lies strictly inside
+\cmd{[propext, Classical.choice, Quot.sound]} (with 17~declarations strictly choice-free
+\cmd{[propext, Quot.sound]}), zero \cmd{sorryAx}, zero \cmd{Lean.ofReduceBool}, zero
+\cmd{Lean.trustCompiler}, and zero custom axioms.
+\item Both \cmd{lake env leanchecker --fresh PFRFrontier} and \cmd{leanchecker --fresh Solution}
+exit~0, re-verifying every compiled kernel proof term from scratch.
+\item \cmd{PFRFrontier/NonVacuityAndControls.lean} proves eight explicit non-vacuity and
+adversarial sensitivity controls (subgroup sensitivity, positive vs.\ negative cubes,
+failure of Paley anti-symmetry at $p=5$, chain orientation reversal at $p=7$, joint order-4
+and order-8 skew-corner splittings, refutation of $\mathrm{sc}(\Z/p\Z)=p$ at $p=11$,
+non-vacuous $\mathrm{SA}_{R2}$ indicator on $\F_5$, and tight equality $r_4(7)=\mathrm{SA}_{R2}(7)=5$
+plus violation on $\{0,1,2,3\}$).
+\item \cmd{scripts/verify_pfr_frontier.py --tamper-test} passes an AST self-audit
+(zero float literals, zero \cmd{ast.Div}, zero \cmd{float()}), executes 83~exact arbitrary-precision
+integer checks across all four pillars, and verifies via a live Lean tamper test that the
+kernel rejects a deliberately false theorem (\code{IsPaleyChain 7 [0, 1, 2]}).
+\end{itemize}
+
+\subsection{How These Four Pillars Advance the Roadmap Toward Erd\H{o}s Problem~\#142}
+While Erd\H{o}s Problem~\#142 ($r_k(N)$ asymptotics) remains open worldwide, this suite
+supplies four concrete formal building blocks along the actual technical roadmap:
+(1)~Pillar~1 (\code{pfr_f2_unconditional}) gives a zero-Mathlib entropic PFR engine that
+replaces exponential Freiman losses with polynomial subgroup structure over $\F_2^n$;
+(2)~Pillar~2 (\code{bourgain_regular_bohr_exists}, \code{kelley_meka_spectral_positivity_zmod},
+\code{croot_sisask_l2p_zmod}) provides the three core $\Z/N\Z$ analytic engines required to
+formalize the full Kelley--Meka / Bloom--Sisask $N\exp(-c(\log N)^{1/9})$ density-increment
+iteration for $r_3(N)$ in Lean~4;
+(3)~Pillar~3 (\code{krachun_breaks_ruzsa_three_quarters_infinitely_often}) demonstrates how
+multi-prime CRT + Archimedean rank-drop gluing breaks long-standing single-modulus lower-bound
+barriers in polynomial-difference avoidance; and
+(4)~Pillar~4 quantifies both the exact small-group geometry of bilinear skew corners and the
+explicit dual barrier of Round-2 Sherali--Adams relaxations for 4-APs (showing that beating
+constant density in $r_4(N)$ requires moving beyond bounded-round local LP duals into true
+quadratic/$U^3$ nilsequence structure).
+
+\subsection*{Transparency and AI-Assistance Disclosure}
+This monograph is authored, mathematically reviewed, and verified by Alexander Stephen Donahue
+(Independent Researcher, Spokane, WA, USA; ORCID \cmd{0009-0006-8168-9648}). Large language
+model tooling (Antigravity / Gemini) assisted with Lean~4 tactic engineering, LaTeX
+typesetting, and verification-script drafting under direct human supervision. All theorems
+are verified unconditionally by the Lean \cmd{v4.36.0} kernel and \cmd{leanchecker --fresh}.
+This monograph is \textbf{not peer reviewed}.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

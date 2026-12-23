@@ -1,0 +1,29 @@
+{
+  "title": "Zero-Mathlib Lean 4 Formalization of Polynomial Freiman-Ruzsa over F_2^n, Bourgain Regular Bohr Sets & Kelley-Meka Spectral Positivity, Krachun's Multi-Prime Paley Chains Beyond 3/4, Skew-Corner Extremals, and 4-AP Sherali-Adams Round-2 Duals",
+  "upload_type": "software",
+  "description": "Standalone zero-Mathlib Lean v4.36.0 formalization (14 files, 20,578 lines, 594 declarations, 64 audited headline/control/Palomar declarations, 0 sorry, 0 native_decide, 0 custom axioms, leanchecker --fresh verified) and AMS-LaTeX monograph spanning four sovereign additive-combinatorics pillars connected to Erdos Problem #142: (1) unconditional zero-Mathlib proof of the Gowers-Green-Manners-Tao Polynomial Freiman-Ruzsa theorem (Marton's Conjecture) over F_2^n via cleared-denominator integer tau-functional descent, double Marton fibring, and 3-way cyclic entropic BSG (|T| <= 2 K^32); (2) Bourgain's (1999) Regular Bohr Sets on Z/NZ (pigeonhole, doubling, pure-Nat Vitali covering, existence, convolution smoothing, shift & 3-AP density transfer), physical-space Kelley-Meka (2023) spectral positivity for ALL even and odd k >= 1 + L^2 sifting, and all-group Croot-Sisask (2010) L^{2p} almost-periodicity on Z/NZ; (3) world-first zero-Mathlib formalization of Dmitry Krachun's (Aug 2026, arXiv:2608.01325) multi-prime Paley-chain breakthrough breaking Ruzsa's 42-year-old 3/4 Furstenberg-Sarkozy barrier (N^752 < |A|^1000 and N^3 < |A|^4 infinitely often); and (4) skew-corner theory (square-root-free Walsh-Fourier potential bound (n+1)|S|^2 <= 16|B|2^{3n}, two infinite lower families, exact pure-kernel non-isomorphic group splittings 4<6 & 12<16, classical corner separation 5<12, phase dip 9>7<12, first prime anomaly sc(Z/11Z)=15>11) plus universal all-p all-n (Z/pZ)^n and exact integer [7,11,12,13] + all-N subadditive 4-AP Sherali-Adams Round-2 duals beating 3/4. Not peer reviewed. Erdos Problem #142 remains open worldwide.",
+  "creators": [
+    {
+      "name": "Donahue, Alexander Stephen",
+      "affiliation": "Independent Researcher, Spokane, Washington, USA",
+      "orcid": "0009-0006-8168-9648"
+    }
+  ],
+  "license": "Apache-2.0",
+  "keywords": [
+    "additive combinatorics",
+    "Erdos Problem 142",
+    "Polynomial Freiman-Ruzsa",
+    "Marton conjecture",
+    "regular Bohr sets",
+    "Kelley-Meka",
+    "Croot-Sisask",
+    "Furstenberg-Sarkozy",
+    "Paley chains",
+    "skew corners",
+    "Sherali-Adams",
+    "Lean 4",
+    "formal verification"
+  ],
+  "notes": "Archive ID 0TH-2026-099. Not peer reviewed. AI assistance disclosed transparently in README.md and paper/main.tex."
+}

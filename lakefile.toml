@@ -1,0 +1,16 @@
+name = "erdos-142-pfr-bohr-skew-corners-and-paley-chains"
+version = "1.0.0"
+defaultTargets = ["PFRFrontier", "Challenge", "Solution"]
+
+[leanOptions]
+autoImplicit = false
+warningAsError = true
+
+[[lean_lib]]
+name = "PFRFrontier"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

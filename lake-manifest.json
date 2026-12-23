@@ -1,0 +1,6 @@
+{"version": "1.3.0",
+ "packagesDir": ".lake/packages",
+ "packages": [],
+ "name": "«erdos-142-pfr-bohr-skew-corners-and-paley-chains»",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}

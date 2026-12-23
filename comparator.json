@@ -1,0 +1,73 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "forbidden_axioms": [
+    "sorryAx",
+    "Lean.ofReduceBool",
+    "Lean.trustCompiler"
+  ],
+  "lean_toolchain": "leanprover/lean4:v4.36.0",
+  "targets": [
+    {
+      "spec": "Challenge.PFR_F2_Unconditional",
+      "proof": "Solution.solve_pfr_f2_unconditional"
+    },
+    {
+      "spec": "Challenge.BourgainRegularBohrExistence",
+      "proof": "Solution.solve_bourgain_regular_bohr"
+    },
+    {
+      "spec": "Challenge.RegularBohrConvolutionSmoothingAnd3APTransfer",
+      "proof": "Solution.solve_regular_bohr_smoothing_and_3ap"
+    },
+    {
+      "spec": "Challenge.KelleyMekaSpectralPositivityAndSifting",
+      "proof": "Solution.solve_kelley_meka_spectral_positivity_and_sifting"
+    },
+    {
+      "spec": "Challenge.CrootSisaskAlmostPeriodicityZMod",
+      "proof": "Solution.solve_croot_sisask_zmod"
+    },
+    {
+      "spec": "Challenge.PaleyAntisymmetryAndPadicRankedBlock",
+      "proof": "Solution.solve_paley_antisymmetry_and_padic_block"
+    },
+    {
+      "spec": "Challenge.KrachunMultiPrimeCRTGluing",
+      "proof": "Solution.solve_krachun_crt_gluing"
+    },
+    {
+      "spec": "Challenge.KrachunBreaksRuzsaThreeQuarters",
+      "proof": "Solution.solve_krachun_breaks_ruzsa_three_quarters"
+    },
+    {
+      "spec": "Challenge.SkewCornerF2PotentialAndWalshBound",
+      "proof": "Solution.solve_skew_corner_f2_potential_and_walsh"
+    },
+    {
+      "spec": "Challenge.SkewCornerInfiniteLowerFamilies",
+      "proof": "Solution.solve_skew_corner_lower_families"
+    },
+    {
+      "spec": "Challenge.SkewCornerExactSplittingDipAndPrime11",
+      "proof": "Solution.solve_skew_corner_exact_splitting_dip_and_prime11"
+    },
+    {
+      "spec": "Challenge.SAR2UniversalFpnStrictImprovement",
+      "proof": "Solution.solve_sa_r2_fpn_strict_improvement"
+    },
+    {
+      "spec": "Challenge.SAR2Exact4APDuals7To13",
+      "proof": "Solution.solve_sa_r2_exact_4ap_duals"
+    },
+    {
+      "spec": "Challenge.SAR2AllN4APSubadditivity",
+      "proof": "Solution.solve_sa_r2_all_N_4ap_subadditivity"
+    }
+  ]
+}
